@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Thư viện ảnh tương tác</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #image {
+      width: 600px;
+      height: 400px;
+      margin: 0 auto 20px;
+      border: 2px solid #333;
+      background-color: #ececec;
+      background-image: url('');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #222;
+      font-size: 18px;
+      text-shadow: 0 1px 4px rgba(255, 255, 255, 0.9);
+    }
+
+    .gallery img {
+      width: 180px;
+      height: 120px;
+      object-fit: cover;
+      margin: 0 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div id="image">Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.</div>
+
+  <div class="gallery">
+    <img alt="Núi non lúc bình minh" src="https://picsum.photos/id/1018/600/400" onmouseover="upDate(this)" onmouseout="unDo()" />
+    <img alt="Rừng thông có sương mù" src="https://picsum.photos/id/1015/600/400" onmouseover="upDate(this)" onmouseout="unDo()" />
+    <img alt="Bờ biển yên tĩnh" src="https://picsum.photos/id/1016/600/400" onmouseover="upDate(this)" onmouseout="unDo()" />
+  </div>
+
+  <script>
+    function upDate(previewPic) {
+      console.log("upDate:", previewPic.alt, previewPic.src);
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.textContent = previewPic.alt;
+    }
+
+    function unDo() {
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.textContent = "Di chuột qua một hình ảnh bên dưới để hiển thị ở đây.";
+    }
+  </script>
+</body>
+</html>
