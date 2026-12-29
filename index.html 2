@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dự án cuối cùng: Thư viện ảnh có thể truy cập</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 24px;
+      text-align: center;
+      color: #111827;
+      background-color: #ffffff;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 20px 0 12px;
+    }
+
+    #image {
+      width: 100%;
+      max-width: 640px;
+      height: 360px;
+      margin: 0 auto 20px;
+      border: 2px solid #111827;
+      background-color: rgba(255, 255, 255, 0.88);
+      background-image: url('');
+      background-size: cover;
+      background-position: center;
+      background-blend-mode: lighten;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      box-sizing: border-box;
+      font-size: 20px;
+      font-weight: 600;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+    }
+
+    .gallery img {
+      width: 240px;
+      height: 150px;
+      object-fit: cover;
+      border: 2px solid #374151;
+      cursor: pointer;
+    }
+
+    .gallery img:focus {
+      outline: 4px solid #0f52ba;
+      outline-offset: 2px;
+    }
+  </style>
+</head>
+<body onload="addTabFocus()">
+  <h1>Thư viện ảnh có thể truy cập của riêng tôi</h1>
+  <h2>Chọn ảnh bằng chuột hoặc phím Tab</h2>
+
+  <div id="image" role="region" aria-live="polite">
+    Di chuột hoặc dùng phím Tab qua một hình ảnh bên dưới để hiển thị ở đây.
+  </div>
+
+  <div class="gallery">
+    <img src="https://picsum.photos/id/1018/800/500" alt="Thung lũng núi non dưới bầu trời xanh" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()" />
+    <img src="https://picsum.photos/id/1015/800/500" alt="Dòng sông uốn lượn giữa rừng cây" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()" />
+    <img src="https://picsum.photos/id/1016/800/500" alt="Vách đá ven biển nhìn từ trên cao" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()" />
+    <img src="https://picsum.photos/id/1025/800/500" alt="Chú chó pug quấn khăn len ấm áp" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()" />
+    <img src="https://picsum.photos/id/1035/800/500" alt="Thác nước chảy qua ghềnh đá rêu phong" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()" />
+    <img src="https://picsum.photos/id/1043/800/500" alt="Ánh nắng chiếu qua rừng cây mùa thu" onmouseover="upDate(this)" onmouseout="unDo()" onfocus="upDate(this)" onblur="unDo()" />
+  </div>
+
+  <script>
+    function upDate(previewPic) {
+      console.log("upDate:", previewPic.alt, previewPic.src);
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('" + previewPic.src + "')";
+      imageDiv.textContent = previewPic.alt;
+    }
+
+    function unDo() {
+      const imageDiv = document.getElementById("image");
+      imageDiv.style.backgroundImage = "url('')";
+      imageDiv.textContent = "Di chuột hoặc dùng phím Tab qua một hình ảnh bên dưới để hiển thị ở đây.";
+    }
+
+    function addTabFocus() {
+      console.log("addTabFocus kích hoạt");
+      const images = document.querySelectorAll(".gallery img");
+      for (let i = 0; i < images.length; i++) {
+        images[i].setAttribute("tabindex", "0");
+      }
+    }
+  </script>
+</body>
+</html>
